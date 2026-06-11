@@ -1,11 +1,11 @@
 import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import Header from './components/Header';
 import Home from './pages/Home';
 import SvgToReact from './pages/SvgToReact';
 import FixViewBox from './pages/FixViewBox';
 import Pricing from './pages/Pricing';
 import Sitemap from './pages/Sitemap';
-import SEOHead from './components/SEOHead';
 
 function AppContent() {
   const location = useLocation();
@@ -30,6 +30,7 @@ function App() {
   return (
     <BrowserRouter>
       <AppContent />
+      <SpeedInsights />
     </BrowserRouter>
   );
 }

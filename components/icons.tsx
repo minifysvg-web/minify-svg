@@ -1,6 +1,6 @@
-import { Moon, Sun, Github, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Grid, Box, Copy, Download, Upload, Sparkles, FileCode, Code, Trash2, X, AlertCircle, CheckCircle, Info, Zap, Lock, Unlock, ArrowRight, Eye, EyeOff, Plus, Shield, Check } from 'lucide-react';
+import { Moon, Sun, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Grid, Box, Copy, Download, Upload, Sparkles, FileCode, Code, Trash2, X, AlertCircle, CheckCircle, Info, Zap, Lock, Unlock, ArrowRight, Eye, EyeOff, Plus, Shield, Check } from 'lucide-react';
 
-export { Moon, Sun, Github, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Grid, Box, Copy, Download, Upload, Sparkles, FileCode, Code, Trash2, X, AlertCircle, CheckCircle, Info, Zap, Lock, Unlock, ArrowRight, Eye, EyeOff, Plus, Shield, Check };
+export { Moon, Sun, ChevronDown, ChevronUp, ZoomIn, ZoomOut, Grid, Box, Copy, Download, Upload, Sparkles, FileCode, Code, Trash2, X, AlertCircle, CheckCircle, Info, Zap, Lock, Unlock, ArrowRight, Eye, EyeOff, Plus, Shield, Check };
 
 // Custom VectorSprink logo
 export function VectorSprink({ className }: { className?: string }) {
