@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import SEOHead from '../components/SEOHead';
-import { Sparkles, Zap, Crown, Download, Code, Shield, ArrowRight } from 'lucide-react';
+import { Sparkles, Zap, Crown, Code, Shield } from 'lucide-react';
 
 function ReactIcon({ className }: { className?: string }) {
   return (

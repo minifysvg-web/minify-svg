@@ -48,22 +48,23 @@ function escapeSelector(tag: string): string {
 }
 
 // Safely query all elements by tag name, handling XML namespaces
-function safeQuerySelectorAll(doc: Document, tag: string): Element[] {
-  try {
-    // First try with escaped selector for namespaced tags
-    if (tag.includes(':')) {
-      const escaped = escapeSelector(tag);
-      return Array.from(doc.querySelectorAll(escaped));
-    }
-    // For non-namespaced tags, use standard querySelectorAll
-    return Array.from(doc.querySelectorAll(tag));
-  } catch {
-    // Fallback: manually search through all elements
-    return Array.from(doc.querySelectorAll('*')).filter(el =>
-      el.tagName.toLowerCase() === tag.toLowerCase()
-    );
-  }
-}
+// Reserved for future use when namespace handling is needed
+// function _safeQuerySelectorAll(doc: Document, tag: string): Element[] {
+//   try {
+//     // First try with escaped selector for namespaced tags
+//     if (tag.includes(':')) {
+//       const escaped = escapeSelector(tag);
+//       return Array.from(doc.querySelectorAll(escaped));
+//     }
+//     // For non-namespaced tags, use standard querySelectorAll
+//     return Array.from(doc.querySelectorAll(tag));
+//   } catch {
+//     // Fallback: manually search through all elements
+//     return Array.from(doc.querySelectorAll('*')).filter(el =>
+//       el.tagName.toLowerCase() === tag.toLowerCase()
+//     );
+//   }
+// }
 
 // Safely remove an element
 function safeRemoveElement(el: Element): void {
@@ -372,7 +373,7 @@ function trimToPrecision(numStr: string, targetPrecision: number): string {
   }
 
   // Trim to target precision without adding trailing zeros
-  return num.toFixed(targetPrecision).replace(/\.?0+$/, (match) => {
+  return num.toFixed(targetPrecision).replace(/\.?0+$/, () => {
     // Keep trailing zeros only if they were there before the decimal point being significant
     const withoutTrailingZeros = parseFloat(num.toFixed(targetPrecision)).toString();
     return withoutTrailingZeros;
@@ -684,7 +685,7 @@ export function svgToReactComponent(svgString: string, componentName: string = '
 export function svgToDataUri(svgString: string): { css: string; error?: string } {
   try {
     // Remove XML declaration
-    let cleaned = svgString.replace(/<\?xml[^?]*\?>\s*/g, '');
+    const cleaned = svgString.replace(/<\?xml[^?]*\?>\s*/g, '');
 
     // Encode for CSS
     const encoded = encodeURIComponent(cleaned)
